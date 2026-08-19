@@ -1,0 +1,142 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #120a21, #2b1733, #0d0814); /* Thoda aur dark kiya taaki jugnu chamke */
+    color: white;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+#fireflyCanvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+}
+
+#app { position: relative; width: 100%; height: 100%; z-index: 1; }
+
+h2 { font-family: 'Caveat', cursive; font-size: 3.5rem; margin-bottom: 20px; text-align: center; }
+
+.screen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s;
+}
+
+.screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.screen.active { opacity: 1; visibility: visible; pointer-events: auto; }
+.hint-text { margin-top: 40px; opacity: 0.7; font-size: 0.9rem; }
+
+/* === 1. Corrected Cake === */
+#cake-container { position: relative; margin-top: 60px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.cake-tier { background: #ff758c; border-radius: 10px; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.3); position: relative; }
+.cake-tier::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 20px; background: #fff; border-radius: 10px 10px 4px 4px; z-index: 1; }
+.tier-top { width: 90px; height: 50px; background: #ff4766; z-index: 3; }
+.tier-middle { width: 130px; height: 60px; background: #ff5e78; z-index: 2; margin-top: -10px; }
+.tier-bottom { width: 180px; height: 70px; background: #ff758c; z-index: 1; margin-top: -10px; }
+.candle { width: 12px; height: 45px; background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4766 5px, #ff4766 10px); position: absolute; top: -45px; left: 50%; transform: translateX(-50%); border-radius: 3px; z-index: 4; }
+.flame { width: 16px; height: 28px; background: radial-gradient(ellipse at center, #fffc00 0%, #ff7e00 100%); border-radius: 50% 50% 20% 20%; position: absolute; top: -28px; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; box-shadow: 0 0 20px #ffcc00, 0 0 40px #ff9900; }
+.flame.lit { opacity: 1; animation: flicker 0.1s infinite alternate; }
+@keyframes flicker { 100% { transform: translateX(-50%) scale(1.1); opacity: 0.9; } }
+
+/* === 2. Realistic Balloons === */
+#balloon-container { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+.balloon-wrapper { position: relative; width: 70px; height: 90px; display: flex; justify-content: center; align-items: center; margin: 10px; }
+.hidden-text { position: absolute; font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: bold; color: #ffd700; z-index: 1; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+.balloon { position: absolute; width: 70px; height: 90px; border-radius: 80% 80% 80% 80% / 100% 100% 80% 80%; cursor: pointer; z-index: 2; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.4), 5px 5px 15px rgba(0,0,0,0.2); transition: transform 0.2s, opacity 0.3s; }
+.balloon::before { content: ''; position: absolute; top: 10px; left: 15px; width: 15px; height: 25px; background: rgba(255,255,255,0.4); border-radius: 50%; transform: rotate(30deg); }
+.balloon::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid inherit; }
+.balloon-color-1 { background: radial-gradient(circle at 30% 30%, #ff9a9e, #ff5e78); border-bottom-color: #ff5e78;}
+.balloon-color-2 { background: radial-gradient(circle at 30% 30%, #a1c4fd, #66a6ff); border-bottom-color: #66a6ff;}
+.balloon-color-3 { background: radial-gradient(circle at 30% 30%, #fbc2eb, #a18cd1); border-bottom-color: #a18cd1;}
+.balloon-color-4 { background: radial-gradient(circle at 30% 30%, #ffecd2, #fcb69f); border-bottom-color: #fcb69f;}
+.balloon.popped { transform: scale(1.5); opacity: 0; pointer-events: none; }
+
+/* === 3. Magical Bow & Heart === */
+#screen-arrow { user-select: none; }
+
+#target-heart { 
+    font-size: 5rem; 
+    position: absolute; 
+    top: 20%; 
+    z-index: 10;
+    filter: drop-shadow(0 0 20px rgba(255, 71, 102, 0.8)); /* Magical Heart Glow */
+    animation: heartBeat 1.2s infinite alternate;
+}
+@keyframes heartBeat {
+    0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 71, 102, 0.5)); }
+    100% { transform: scale(1.15); filter: drop-shadow(0 0 35px rgba(255, 71, 102, 1)); }
+}
+#target-heart.hidden { opacity: 0; }
+.heart-particle { 
+    position: absolute; 
+    font-size: 1.5rem; 
+    z-index: 9; 
+    filter: drop-shadow(0 0 15px #ff4766); /* Particles also glow */
+}
+
+#bow-container { position: absolute; bottom: 15%; width: 100px; height: 160px; }
+
+/* The Magical Arrow */
+#arrow { 
+    width: 4px; height: 100px; 
+    background: #fff; 
+    position: absolute; bottom: 50px; left: 48px; 
+    box-shadow: 0 0 15px #fff, 0 0 30px #a1c4fd; /* Ethereal Blue/White Glow */
+    transition: transform 0.1s; z-index: 11; 
+}
+#arrow::before { /* Glowing Arrow Head */
+    content: ''; position: absolute; top: -14px; left: -7px; 
+    border-left: 9px solid transparent; border-right: 9px solid transparent; 
+    border-bottom: 18px solid #fff; 
+    filter: drop-shadow(0 -5px 10px rgba(255, 255, 255, 0.9));
+}
+#arrow::after { /* Realistic Feathers (Pankh) */
+    content: ''; position: absolute; bottom: 2px; left: -4px; 
+    width: 12px; height: 20px; 
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.9));
+    clip-path: polygon(50% 0%, 100% 100%, 50% 80%, 0% 100%);
+}
+
+/* The Glowing Energy Bow */
+#bow-string { 
+    width: 100px; height: 150px; 
+    border: 4px solid #fff; 
+    border-left: 2px solid rgba(255, 255, 255, 0.3); /* The string */
+    border-radius: 0 100px 100px 0; 
+    transform: rotate(90deg); position: absolute; top: 0; left: 0; 
+    box-shadow: 
+        4px 0 25px #ff758c, 
+        inset -4px 0 25px #ff758c; /* Pink glowing energy arc */
+}
+
+.arrow-flying { transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1) !important; }
+
+/* === 4. Dandelion Canvas === */
+#dandelionCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; }
+
+/* === 5. Message === */
+.message-card { background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 20px; backdrop-filter: blur(15px); max-width: 85%; border: 1px solid rgba(255,255,255,0.1); z-index: 10; }
+.aesthetic-text { font-family: 'Dancing Script', cursive; font-size: 2.2rem; line-height: 1.5; color: #f8f8f8; margin-bottom: 30px; }
+#next-to-gift { padding: 12px 30px; border: none; border-radius: 30px; background: #ff758c; color: white; cursor: pointer; font-size: 1.1rem; }
+
+/* === 6. Proper Gift Box & Confetti === */
+#gift-box { position: relative; width: 120px; height: 120px; margin: 40px auto; cursor: pointer; z-index: 5; }
+.gift-body { width: 100%; height: 100px; background: #ff4766; position: absolute; bottom: 0; border-radius: 5px; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2); }
+.gift-lid { width: 130px; height: 30px; background: #ff5e78; position: absolute; top: -10px; left: -5px; border-radius: 5px; z-index: 2; transition: transform 0.5s, opacity 0.5s; box-shadow: 0 5px 10px rgba(0,0,0,0.2); }
+.gift-ribbon-vertical { width: 20px; height: 100%; background: #ffd700; position: absolute; left: 50px; z-index: 1; }
+.gift-ribbon-horizontal { width: 100%; height: 20px; background: #ffd700; position: absolute; top: 40px; z-index: 1; }
+.gift-bow { width: 40px; height: 40px; border: 5px solid #ffd700; border-radius: 50% 50% 0 50%; position: absolute; top: -35px; left: 40px; transform: rotate(45deg); z-index: 3; transition: opacity 0.3s; }
+#gift-box.open .gift-lid { transform: translateY(-60px) rotate(-15deg); opacity: 0; }
+#gift-box.open .gift-bow { opacity: 0; }
+
+.hidden-reveal { opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; position: relative; z-index: 6; }
+.hidden-reveal.show { opacity: 1; visibility: visible; }
+
+#confetti-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: hidden; }
+.confetti-piece { position: absolute; top: -20px; opacity: 1; animation: paperFall linear forwards; }
+@keyframes paperFall {
+    0% { transform: translateY(-20px) rotateX(0) rotateY(0) rotateZ(0); }
+    100% { transform: translateY(110vh) rotateX(1080deg) rotateY(720deg) rotateZ(360deg); opacity: 0.5; }
+}

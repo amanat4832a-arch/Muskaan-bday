@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For A Special Friend</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Real Fireflies Background -->
+    <canvas id="fireflyCanvas"></canvas>
+
+    <div id="app">
+        <!-- Screen 1: Corrected Cake -->
+        <section id="screen-cake" class="screen active">
+            <h2>Let's light it up!</h2>
+            <div id="cake-container">
+                <div class="cake-tier tier-top">
+                    <div class="candle" id="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                </div>
+                <div class="cake-tier tier-middle"></div>
+                <div class="cake-tier tier-bottom"></div>
+            </div>
+            <p class="hint-text">Tap the candle to light it 🔥</p>
+        </section>
+
+        <!-- Screen 2: 4 Realistic Balloons -->
+        <section id="screen-balloons" class="screen hidden">
+            <h2>Pop them! 🎈</h2>
+            <div id="balloon-container">
+                <div class="balloon-wrapper">
+                    <div class="hidden-text">You</div>
+                    <div class="balloon balloon-color-1" onclick="popBalloon(this)"></div>
+                </div>
+                <div class="balloon-wrapper">
+                    <div class="hidden-text">are</div>
+                    <div class="balloon balloon-color-2" onclick="popBalloon(this)"></div>
+                </div>
+                <div class="balloon-wrapper">
+                    <div class="hidden-text">cutie</div>
+                    <div class="balloon balloon-color-3" onclick="popBalloon(this)"></div>
+                </div>
+                <div class="balloon-wrapper">
+                    <div class="hidden-text">pie</div>
+                    <div class="balloon balloon-color-4" onclick="popBalloon(this)"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: The Bow and Heart -->
+        <section id="screen-arrow" class="screen hidden">
+            <h2 id="arrow-instruction">Hold & Release to Shoot</h2>
+            <div id="target-heart">❤️</div>
+            <div id="bow-container">
+                <div id="arrow"></div>
+                <div id="bow-string"></div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Realistic Dandelions -->
+        <section id="screen-dandelion" class="screen hidden">
+            <h2 id="wish-text" style="z-index: 10;">Making a wish...</h2>
+            <canvas id="dandelionCanvas"></canvas>
+        </section>
+
+        <!-- Screen 5: Aesthetic Message -->
+        <section id="screen-message" class="screen hidden">
+            <div class="message-card">
+                <h2>Happy Birthday MUSKAN (churel 🤭) 🎉</h2>
+                <p class="aesthetic-text">i wish this year comes with lot of happiness 🥹 ... you achieve all of your dreams 🤍</p>
+                <button id="next-to-gift">One Last Thing...</button>
+            </div>
+        </section>
+
+        <!-- Screen 6: Proper Gift Box -->
+        <section id="screen-gift" class="screen hidden">
+            <h2>Here's your gift!</h2>
+            <div id="gift-box" onclick="openGift()">
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-ribbon-vertical"></div>
+                <div class="gift-ribbon-horizontal"></div>
+                <div class="gift-bow"></div>
+            </div>
+            <div id="gift-reveal" class="hidden-reveal">
+                <h3 class="aesthetic-text" style="font-size: 2.5rem; margin-top: 20px;">Party kab de rahi hO !? 😋😶</h3>
+            </div>
+            <!-- Realistic Confetti Container -->
+            <div id="confetti-container"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
